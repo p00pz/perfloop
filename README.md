@@ -4,95 +4,121 @@
 
 # PerfLoop
 
-### The free PC doctor for gamers.
-**Find what's really slowing your games. Fix it safely. See the proof.**
+### دكتور جهازك للألعاب — مجاني بالكامل
+**يكتشف وش اللي يبطّئ ألعابك فعلاً، يصلحه بأمان، ويثبت لك النتيجة بالأرقام.**
 
-[![Download](https://img.shields.io/github/v/release/p00pz/perfloop?label=Download&style=for-the-badge&color=6C5CE7)](https://github.com/p00pz/perfloop/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/p00pz/perfloop/total?style=for-the-badge&color=00B894)](https://github.com/p00pz/perfloop/releases)
-[![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
+[![تحميل](https://img.shields.io/github/v/release/p00pz/perfloop?label=%D8%A2%D8%AE%D8%B1%20%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1&style=for-the-badge&color=6C5CE7)](https://github.com/p00pz/perfloop/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/p00pz/perfloop/total?style=for-the-badge&color=00B894&label=%D8%AA%D9%86%D8%B2%D9%8A%D9%84%D8%A7%D8%AA)](https://github.com/p00pz/perfloop/releases)
+[![License](https://img.shields.io/badge/MIT-%D9%85%D9%81%D8%AA%D9%88%D8%AD%20%D8%A7%D9%84%D9%85%D8%B5%D8%AF%D8%B1-blue?style=for-the-badge)](LICENSE)
 ![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=for-the-badge&logo=windows11&logoColor=white)
 
-**English** · [العربية](README.ar.md)
+**العربية** · [English](README.en.md)
 
-<img src="docs/home.png" width="780" alt="PerfLoop PC doctor screen">
+<img src="docs/home.png" width="780" alt="واجهة PerfLoop">
 
-<sub>Preview with sample data. English and Arabic included — the language follows Windows, or pick it in Tools.</sub>
+<sub>معاينة ببيانات تجريبية. التطبيق بالعربي والإنجليزي، واللغة تتبع ويندوز أو تختارها من «أدوات».</sub>
 
 </div>
 
+<div dir="rtl">
+
 ---
 
-## Install in 10 seconds
+## 🚀 ثبّته في 10 ثواني
 
-Open **PowerShell** (press <kbd>Win</kbd>, type `powershell`, Enter) and paste:
+افتح **PowerShell** (اضغط زر ويندوز، اكتب `powershell`، ثم Enter) والصق هذا السطر:
+
+</div>
 
 ```powershell
 irm https://raw.githubusercontent.com/p00pz/perfloop/main/install.ps1 | iex
 ```
 
-That's it. It downloads the latest release, **verifies its checksum**, and opens the normal installer.
-Prefer clicking? **[Download PerfLoop-Setup.exe](https://github.com/p00pz/perfloop/releases/latest)** from the Releases page.
-No-install version: the `PerfLoop-portable.zip` on the same page.
+<div dir="rtl">
 
-> The script is ~50 readable lines — [read it first](install.ps1) if you like. PerfLoop needs administrator rights (to read sensors and change Windows settings), so Windows will ask once.
+بس كذا! السكربت ينزّل آخر إصدار، **يتأكد إن الملف سليم وما انتلاعب فيه (SHA-256)**، ثم يفتح لك المثبّت العادي.
 
-## Why you'll like it
+- تفضّل بالنقر؟ **[نزّل PerfLoop-Setup.exe](https://github.com/p00pz/perfloop/releases/latest)** من صفحة الإصدارات.
+- تبي بدون تثبيت؟ نزّل `PerfLoop-portable.zip` من نفس الصفحة وشغّله مباشرة.
 
-Most "PC booster" tools promise magic FPS and do nothing. PerfLoop does the opposite — it only claims what it can **measure**.
+> السكربت قصير ومقروء — [اقرأه قبل لا تشغّله](install.ps1). التطبيق يحتاج صلاحية المسؤول (لقراءة الحساسات وتغيير إعدادات ويندوز)، فويندوز بيسألك مرة وحدة.
+
+## ✨ ليش تجرّبه؟
+
+أغلب برامج «تسريع الجهاز» تعدك بفريمات خيالية وما تسوي شي. **PerfLoop عكسها تماماً** — ما يقول إلا اللي يقدر **يقيسه**.
 
 | | |
 |---|---|
-| 🩺 **Diagnose** | Real checks on *your* PC: monitor stuck below its refresh rate, game on the weak integrated GPU, RAM below rated speed, heavy apps eating memory, Windows on an HDD, Wi-Fi lag and packet loss. |
-| 🛠️ **Fix safely** | One-click presets (*Light* · *Gaming* · *Maximum*) or switch tweaks one by one. 20 tweaks, each labelled with how much evidence backs it. |
-| ↩️ **Undo everything** | Every change is journaled with its original value. Undo one, or all at once. A restore point is made first. |
-| 📊 **Prove it** | Measure your real game before and after with PresentMon. If nothing changed, PerfLoop says **"no significant change"** — it never invents a gain. |
-| 📈 **Live monitor** | CPU, GPU, RAM, temperatures and the programs using the most CPU — color-coded so you can read it at a glance. |
+| 🩺 **يشخّص** | فحوصات حقيقية على جهازك: الشاشة شغّالة بأقل من معدل تحديثها، اللعبة تشتغل على كرت الشاشة الضعيف، الرام أبطأ من سرعتها، برامج ثقيلة تاكل الذاكرة، ويندوز على قرص HDD، تقطّع الواي فاي وضياع الحزم. |
+| 🛠️ **يصلح بأمان** | ثلاثة خيارات جاهزة بضغطة (**خفيف · للألعاب · أقصى تخفيف**) أو تفعّل كل تحسين لحاله. 20 تحسين، وكل واحد مكتوب جنبه قد إيش الدليل عليه. |
+| ↩️ **كل شي يتراجع** | كل تغيير ينحفظ بقيمته الأصلية، ترجّعه لحاله أو ترجّع الكل بضغطة، وينشئ نقطة استعادة قبل ما يبدأ. |
+| 📊 **يثبت لك** | يقيس لعبتك قبل التحسين وبعده بأداة PresentMon. إذا ما تغيّر شي يقول لك **«ما فيه فرق يُذكر»** — عمره ما يخترع رقم. |
+| 📈 **مراقبة مباشرة** | المعالج، كرت الشاشة، الرام، الحرارة، والبرامج الأكثر استهلاكاً — بألوان تفهمها من النظرة الأولى. |
 
-<div align="center">
-<img src="docs/problems.png" width="49%" alt="What's slowing your PC down">
-<img src="docs/optimize.png" width="49%" alt="Speed up games presets">
 </div>
 
-## Built on trust
+<div align="center">
+<img src="docs/problems.png" width="49%" alt="اللي يبطّئ جهازك">
+<img src="docs/optimize.png" width="49%" alt="تسريع الألعاب">
+</div>
 
-- **Free and open source** — read every line, build it yourself.
-- **No telemetry, no accounts, no ads, nothing uploaded.** ([Privacy](PRIVACY.md))
-- **Reversible by design** — uninstalling even offers to revert your changes first.
-- **Honest** — software tweaks rarely add big average FPS; the real wins are usually settings problems (refresh rate, wrong GPU, RAM speed, Wi-Fi) and steadier 1% lows. We tell you which one applies to *you*.
-- Standing on great work: [WinUtil](https://github.com/ChrisTitusTech/winutil), [CapFrameX](https://github.com/CXWorld/CapFrameX) / [PresentMon](https://github.com/GameTechDev/PresentMon), [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor), [Win11Debloat](https://github.com/Raphire/Win11Debloat). See [NOTICE](NOTICE.md).
+<div dir="rtl">
 
-## Questions
+## 🛡️ ليش تثق فيه؟
 
-<details><summary><b>Is it safe?</b></summary>
+- **مجاني ومفتوح المصدر** — كل سطر كود قدامك، تقدر تقرأه وتبنيه بنفسك.
+- **بدون تتبع، بدون حسابات، بدون إعلانات، ولا يرفع أي شي من جهازك.** ([الخصوصية](PRIVACY.md))
+- **كل شي يتراجع** — حتى لو حذفت التطبيق، يعرض عليك قبلها ترجّع كل إعداد غيّره.
+- **صريح معك** — تحسينات البرامج نادراً تزيد متوسط الفريمات كثير. الفرق الحقيقي غالباً يجي من إعدادات غلط (معدل التحديث، الكرت، سرعة الرام، الواي فاي) ومن ثبات الفريمات. التطبيق يقول لك أي واحد ينطبق على **جهازك أنت**.
 
-Every change goes through a journaled engine: the original value is stored, the new value is read back from Windows to confirm it landed, and anything Windows refuses is rolled back automatically. All 20 tweaks were applied, verified and reverted on a real PC as part of testing.
+## ❓ أسئلة شائعة
+
+<details><summary><b>هل هو آمن؟</b></summary>
+
+أي تغيير يمر على محرّك يحفظ القيمة الأصلية، ثم يقرأ ويندوز بعد التغيير ويتأكد إنه نزل فعلاً، وإذا ويندوز رفضه أو رجّعه يتراجع التطبيق عن كل شي تلقائياً. الـ 20 تحسين انطبقت وتحقّقنا منها وتراجعنا عنها على جهاز حقيقي أثناء الاختبار.
+
 </details>
 
-<details><summary><b>Windows SmartScreen warns me.</b></summary>
+<details><summary><b>ويندوز SmartScreen يحذّرني!</b></summary>
 
-The app isn't code-signed yet (certificates cost money for a free project), so SmartScreen shows "unknown publisher" on a downloaded installer. Click **More info → Run anyway**, or use the PowerShell command above — it verifies the SHA-256 checksum for you. Each release lists its checksums in `SHA256SUMS.txt`.
+التطبيق غير موقّع رقمياً بعد (شهادات التوقيع مدفوعة، والمشروع مجاني). فـ SmartScreen يكتب «ناشر غير معروف» على أي مثبّت منزَّل. اضغط **مزيد من المعلومات ← تشغيل على أي حال**، أو استخدم أمر PowerShell فوق لأنه يتحقق من الملف بنفسه. وكل إصدار فيه ملف `SHA256SUMS.txt` تقدر تقارن فيه بنفسك.
+
 </details>
 
-<details><summary><b>Which Windows / hardware is supported?</b></summary>
+<details><summary><b>أي أجهزة مدعومة؟</b></summary>
 
-64-bit Windows 10 and 11. Developed and tested on a desktop (Ryzen + NVIDIA, Windows 10 22H2). Laptops, Intel CPUs and Windows 11 should work but have had less testing — [reports are very welcome](../../issues).
+ويندوز 10 و11 (64 بت). جُرّب على جهاز مكتبي (Ryzen + NVIDIA، ويندوز 10). اللابتوب ومعالجات Intel وويندوز 11 أقل اختباراً — [بلّغنا](../../issues) لو واجهت أي شي، وبنصلحه.
+
 </details>
 
-<details><summary><b>How do I remove it?</b></summary>
+<details><summary><b>كيف أحذفه؟</b></summary>
 
-Settings → Apps → PerfLoop → Uninstall. It offers to revert every setting it changed first. Or use **Undo changes** in the app.
+الإعدادات ← التطبيقات ← PerfLoop ← إزالة. بيعرض عليك ترجيع كل تغييراتك أول. أو اضغط **التراجع عن التغييرات** من داخل التطبيق.
+
 </details>
 
-## For developers
+<details><summary><b>هل يزيد الفريمات؟</b></summary>
+
+أحياناً نعم، وأحياناً لا — وبنقول لك الحقيقة في الحالتين. أكبر المكاسب عادة تجي من إصلاح مشاكل الإعدادات اللي فوق. ولو جهازك سليم، التطبيق يقول لك «جهازك سليم» بدل ما يبيع لك وهم.
+
+</details>
+
+## 👨‍💻 للمطوّرين
+
+</div>
 
 ```powershell
-dotnet build            # .NET 8 SDK, Windows
-dotnet test             # 93 tests
-powershell -File installer\build.ps1   # builds release\PerfLoop-Setup-*.exe + portable zip (needs Inno Setup 6)
+dotnet build                              # يحتاج .NET 8 SDK على ويندوز
+dotnet test                               # 93 اختبار
+powershell -File installer\build.ps1      # يبني المثبّت والنسخة المحمولة (يحتاج Inno Setup 6)
 ```
 
-WPF / .NET 8 · `PerfLoop.Core` (diagnostics, tweak engine, catalog) · `PerfLoop.App` (UI). Headless undo: `PerfLoop.exe --revert-all`.
+<div dir="rtl">
 
-## Found a problem or have an idea?
+WPF / .NET 8 — `PerfLoop.Core` (الفحوصات، محرّك التحسينات، الكتالوج) و`PerfLoop.App` (الواجهة). التراجع بدون واجهة: `PerfLoop.exe --revert-all`. التراخيص: [NOTICE](NOTICE.md).
 
-[Open an issue](../../issues) — include your Windows version and what you saw. If PerfLoop helped, a ⭐ helps other gamers find it.
+## 💬 لقيت مشكلة أو عندك فكرة؟
+
+[افتح Issue](../../issues) واكتب نسخة ويندوز عندك وش اللي صار. ولو استفدت من PerfLoop، نجمة ⭐ تساعد لاعبين غيرك يلقونه.
+
+</div>
