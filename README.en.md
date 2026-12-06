@@ -4,8 +4,8 @@
 
 # PerfLoop
 
-### Free game-performance check & tuning for Windows.
-**Find what's really slowing your games. Fix it safely. See the proof.**
+### Improve your game performance on Windows — free.
+**Check your PC, find the real opportunities, apply them safely, and confirm the result with numbers.**
 
 [![Download](https://img.shields.io/github/v/release/p00pz/perfloop?label=Download&style=for-the-badge&color=6C5CE7)](https://github.com/p00pz/perfloop/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/p00pz/perfloop/total?style=for-the-badge&color=00B894)](https://github.com/p00pz/perfloop/releases)
@@ -38,27 +38,27 @@ No-install version: `PerfLoop-portable.zip` on the same page.
 
 ## Why you'll like it
 
-Most "PC booster" tools promise magic FPS and do nothing. PerfLoop does the opposite — it only claims what it can **measure**.
+PerfLoop is built on one principle: **it only promises what it can measure.** It checks your PC, shows where the real opportunities are, and proves the difference with numbers.
 
 | | |
 |---|---|
-| 🩺 **Diagnose** | Real checks on *your* PC: monitor stuck below its refresh rate, game on the weak integrated GPU, RAM below rated speed, heavy apps eating memory, Windows on an HDD, Wi-Fi lag and packet loss. |
-| 🛠️ **Fix safely** | One-click presets (*Light* · *Gaming* · *Maximum*) or switch tweaks one by one. 20 tweaks, each labelled with how much evidence backs it. |
+| 🔍 **Check** | Real checks on *your* PC: monitor refresh rate, which GPU your game runs on, RAM speed, memory use, system-drive type and connection stability. |
+| 🛠️ **Improve safely** | One-click presets (*Light* · *Gaming* · *Maximum*) or switch tweaks one by one. 20 tweaks, each labelled with how much evidence backs it. |
 | ↩️ **Undo everything** | Every change is journaled with its original value. Undo one, or all at once. A restore point is made first. |
 | 📊 **Prove it** | Measure your real game before and after with PresentMon. If nothing changed, PerfLoop says **"no significant change"** — it never invents a gain. |
 | 📈 **Live monitor** | CPU, GPU, RAM, temperatures and the programs using the most CPU — color-coded so you can read it at a glance. |
 
 <div align="center">
-<img src="docs/en-problems.png" width="49%" alt="What's slowing your PC down">
+<img src="docs/en-problems.png" width="49%" alt="Opportunities to improve your PC">
 <img src="docs/en-optimize.png" width="49%" alt="Speed up games presets">
 </div>
 
-## Built on trust
+## Improvements you can trust
 
 - **Free and open source** — read every line, build it yourself.
 - **No telemetry, no accounts, no ads, nothing uploaded.** ([Privacy](PRIVACY.md))
 - **Reversible by design** — uninstalling even offers to revert your changes first.
-- **Honest** — software tweaks rarely add big average FPS; the real wins are usually settings problems (refresh rate, wrong GPU, RAM speed, Wi-Fi) and steadier 1% lows. We tell you which one applies to *you*.
+- **Clear** — software tweaks rarely add big average FPS; the real gains usually come from the right settings (refresh rate, GPU choice, RAM speed, connection) and steadier 1% lows. We show which one applies to *you*.
 
 ## Questions
 
@@ -67,7 +67,7 @@ Most "PC booster" tools promise magic FPS and do nothing. PerfLoop does the oppo
 Every change goes through a journaled engine: the original value is stored, the new value is read back from Windows to confirm it landed, and anything Windows refuses is rolled back automatically. All 20 tweaks were applied, verified and reverted on a real PC as part of testing.
 </details>
 
-<details><summary><b>Windows SmartScreen warns me.</b></summary>
+<details><summary><b>A note about the SmartScreen message</b></summary>
 
 The app isn't code-signed yet (certificates cost money for a free project), so SmartScreen shows "unknown publisher" on a downloaded installer. Click **More info → Run anyway**, or use the PowerShell command above — it verifies the SHA-256 checksum for you. Each release lists its checksums in `SHA256SUMS.txt`.
 </details>
@@ -92,6 +92,6 @@ powershell -File installer\build.ps1   # builds release\PerfLoop-Setup-*.exe + p
 
 WPF / .NET 8 · `PerfLoop.Core` (diagnostics, tweak engine, catalog) · `PerfLoop.App` (UI). Headless undo: `PerfLoop.exe --revert-all`. Licenses: [NOTICE](NOTICE.md).
 
-## Found a problem or have an idea?
+## Have feedback or an idea?
 
 [Open an issue](../../issues) — include your Windows version and what you saw. If PerfLoop helped, a ⭐ helps other gamers find it.
