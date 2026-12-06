@@ -1,0 +1,45 @@
+<UserControl x:Class="PerfLoop.App.Pages.ToolsPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Loaded="OnLoaded">
+  <ScrollViewer><StackPanel Margin="40,20,40,40">
+    <TextBlock Text="أدوات" Style="{StaticResource H1}"/>
+    <TextBlock Text="أدوات مساعدة سريعة وآمنة." Style="{StaticResource Body}" Margin="0,2,0,24"/>
+    <Border Style="{StaticResource CardBox}" Margin="0,0,0,16"><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <StackPanel VerticalAlignment="Center"><TextBlock Text="اللغة" Style="{StaticResource H2}"/>
+        <TextBlock Text="التطبيق يتبع لغة ويندوز تلقائياً. تقدر تغيّرها هنا متى ما تبي." Style="{StaticResource Small}" Margin="0,4,0,0" TextWrapping="Wrap"/></StackPanel>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" FlowDirection="LeftToRight" VerticalAlignment="Center" Margin="20,0,0,0">
+        <Button x:Name="LangAuto" Content="تلقائي · لغة ويندوز" Tag="auto" Style="{StaticResource GhostButton}" Click="Lang_Click"/>
+        <Button x:Name="LangAr" Content="العربية" Tag="ar" Style="{StaticResource GhostButton}" Margin="8,0,0,0" Click="Lang_Click"/>
+        <Button x:Name="LangEn" Content="English" Tag="en" Style="{StaticResource GhostButton}" Margin="8,0,0,0" Click="Lang_Click"/></StackPanel></Grid></Border>
+    <UniformGrid Columns="2">
+      <Border Style="{StaticResource CardBox}" Margin="0,0,8,0"><StackPanel>
+        <TextBlock Text="تنظيف الملفات المؤقتة" Style="{StaticResource H2}"/>
+        <TextBlock x:Name="TxtClean" Text="جارٍ الفحص…" Style="{StaticResource Body}" Margin="0,6,0,16" MinHeight="48"/>
+        <Button x:Name="BtnClean" Content="نظّف الآن" Style="{StaticResource GhostButton}" HorizontalAlignment="Left" Click="Clean_Click" IsEnabled="False"/>
+        <TextBlock Text="نحذف فقط ملفات temp الأقدم من يوم. ما نلمس ذاكرة الشيدرز لأن حذفها يسبب تقطيع." Style="{StaticResource Small}" Margin="0,12,0,0"/></StackPanel></Border>
+      <Border Style="{StaticResource CardBox}" Margin="8,0,0,0"><StackPanel>
+        <TextBlock Text="نقطة استعادة" Style="{StaticResource H2}"/>
+        <TextBlock Text="صورة من إعدادات ويندوز تقدر ترجع لها لو احتجت. ننشئ واحدة تلقائياً قبل أول تحسين." Style="{StaticResource Body}" Margin="0,6,0,16" MinHeight="48"/>
+        <Button x:Name="BtnRp" Content="أنشئ الآن" Style="{StaticResource GhostButton}" HorizontalAlignment="Left" Click="Rp_Click"/>
+        <TextBlock Text="ويندوز يسمح بنقطة واحدة كل 24 ساعة." Style="{StaticResource Small}" Margin="0,12,0,0"/></StackPanel></Border>
+    </UniformGrid>
+
+    <Border x:Name="SensorCard" Style="{StaticResource CardBox}" Margin="0,16,0,0"><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <StackPanel><TextBlock Text="قراءة حرارة المعالج" Style="{StaticResource H2}"/>
+        <TextBlock x:Name="TxtSensor" Style="{StaticResource Body}" Margin="0,6,0,0"/>
+        <TextBlock x:Name="TxtSensorHelp" Text="تحتاج برنامجاً صغيراً اسمه PawnIO. ننزّله من المصدر الرسمي لويندوز، وتقدر تحذفه من «التطبيقات المثبتة»." Style="{StaticResource Small}" Margin="0,8,0,0"/></StackPanel>
+      <Button x:Name="BtnSensor" Grid.Column="1" Content="فعّل القراءة" Style="{StaticResource GhostButton}" VerticalAlignment="Center" Margin="20,0,0,0" Click="Sensor_Click"/></Grid></Border>
+
+    <Border Style="{StaticResource CardBox}" Margin="0,16,0,0"><StackPanel>
+      <TextBlock Text="برامج تشتغل مع ويندوز" Style="{StaticResource H2}"/>
+      <TextBlock Text="كل برنامج يشتغل عند التشغيل ياخذ ذاكرة ومعالج أثناء لعبك. أطفئ اللي ما تحتاجه — نفس طريقة «إدارة المهام»، ما نحذف شيء وتقدر ترجّعه بنفس المفتاح." Style="{StaticResource Small}" Margin="0,2,0,12" TextWrapping="Wrap"/>
+      <StackPanel x:Name="StartupList"/></StackPanel></Border>
+
+    <Border Style="{StaticResource CardBox}" Margin="0,16,0,0"><StackPanel>
+      <TextBlock Text="برامج ويندوز الجاهزة اللي ما تحتاجها" Style="{StaticResource H2}"/>
+      <TextBlock Text="ويندوز ينزّل معه ألعاباً وتطبيقات إعلانية (Candy Crush، TikTok، أخبار…). نبحث عنها في جهازك وتختار اللي تبي تحذفه. تقدر تنزّلها من متجر مايكروسوفت لو احتجتها. القائمة من مشروع Win11Debloat." Style="{StaticResource Small}" Margin="0,2,0,12" TextWrapping="Wrap"/>
+      <StackPanel x:Name="AppxList"/>
+      <StackPanel Orientation="Horizontal" Margin="0,8,0,0"><Button x:Name="BtnAppxScan" Content="ابحث عنها" Style="{StaticResource GhostButton}" Click="AppxScan_Click"/>
+        <Button x:Name="BtnAppxRemove" Content="احذف المحدد" Style="{StaticResource PrimaryButton}" Margin="12,0,0,0" Visibility="Collapsed" Click="AppxRemove_Click"/></StackPanel></StackPanel></Border>
+
+  </StackPanel></ScrollViewer>
+</UserControl>

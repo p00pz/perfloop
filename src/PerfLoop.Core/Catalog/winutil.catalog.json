@@ -1,0 +1,492 @@
+[
+ {
+  "id": "win.gamemode",
+  "source": "winutil:WPFToggleGameMode",
+  "name": "وضع الألعاب في ويندوز",
+  "description": "ويندوز يعطي لعبتك الأولوية ويهدّي البرامج الثانية وقت اللعب.",
+  "upstreamDescription": "Toggles Windows prioritizes gaming performance by allocating system resources to games.",
+  "risk": "low",
+  "minProfile": "safe",
+  "impact": "Situational",
+  "evidence": "اختبارات مستقلة: فرق صغير جداً في متوسط الفريمات، وقد يثبّت أسوأ اللحظات إذا برامج الخلفية تزاحم لعبتك. جرّبه وقِس.",
+  "tags": [
+   "gaming"
+  ],
+  "registry": [
+   {
+    "path": "HKCU:\\Software\\Microsoft\\GameBar",
+    "name": "AllowAutoGameMode",
+    "type": "DWord",
+    "value": "1"
+   },
+   {
+    "path": "HKCU:\\Software\\Microsoft\\GameBar",
+    "name": "AutoGameModeEnabled",
+    "type": "DWord",
+    "value": "1"
+   }
+  ],
+  "services": [],
+  "note": ""
+ },
+ {
+  "id": "win.mouseaccel",
+  "source": "winutil:WPFToggleMouseAcceleration",
+  "name": "تثبيت حركة الماوس (بدون تسارع)",
+  "description": "الماوس يتحرك نفس المسافة دائماً مهما كانت سرعة يدك — تصويب أدق في ألعاب الـFPS. يتطبق فوراً.",
+  "upstreamDescription": "Makes it so Cursor movement is affected by the speed of your physical mouse movements.",
+  "risk": "low",
+  "minProfile": "gaming",
+  "impact": "Quality",
+  "evidence": "ما يغيّر عدد الفريمات. يعطيك تصويباً ثابتاً ومتوقعاً.",
+  "tags": [
+   "gaming",
+   "input"
+  ],
+  "registry": [
+   {
+    "path": "HKCU:\\Control Panel\\Mouse",
+    "name": "MouseSpeed",
+    "type": "String",
+    "value": "0"
+   },
+   {
+    "path": "HKCU:\\Control Panel\\Mouse",
+    "name": "MouseThreshold1",
+    "type": "String",
+    "value": "0"
+   },
+   {
+    "path": "HKCU:\\Control Panel\\Mouse",
+    "name": "MouseThreshold2",
+    "type": "String",
+    "value": "0"
+   }
+  ],
+  "services": [],
+  "note": ""
+ },
+ {
+  "id": "win.bgapps",
+  "source": "winutil:WPFTweaksDisableBGapps",
+  "name": "منع تطبيقات ويندوز من الشغل بالخلفية",
+  "description": "تطبيقات المتجر تتوقف عن الشغل وأنت ما تستخدمها، فتتحرر ذاكرة ومعالج للعبة.",
+  "upstreamDescription": "Disables all Microsoft Store apps from running in the background, which has to be done individually since Windows 11.",
+  "risk": "low",
+  "minProfile": "safe",
+  "impact": "Small",
+  "evidence": "يوفّر قدراً صغيراً من الذاكرة. ما نتوقع فرقاً واضحاً في الفريمات إذا رامك كافية.",
+  "tags": [
+   "ram",
+   "background"
+  ],
+  "registry": [
+   {
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications",
+    "name": "GlobalUserDisabled",
+    "type": "DWord",
+    "value": "1"
+   }
+  ],
+  "services": [],
+  "note": ""
+ },
+ {
+  "id": "win.activity",
+  "source": "winutil:WPFTweaksActivity",
+  "name": "إيقاف تسجيل نشاطك في ويندوز",
+  "description": "ويندوز يوقف تسجيل البرامج والملفات اللي فتحتها — يخفف شغل الخلفية.",
+  "upstreamDescription": "Stops Windows from publishing or uploading user activities while preserving clipboard history.",
+  "risk": "low",
+  "minProfile": "safe",
+  "impact": "Small",
+  "evidence": "فائدته للخصوصية ونظافة الخلفية أكثر من الأداء.",
+  "tags": [
+   "background",
+   "privacy"
+  ],
+  "registry": [
+   {
+    "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+    "name": "EnableActivityFeed",
+    "type": "DWord",
+    "value": "0"
+   },
+   {
+    "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+    "name": "PublishUserActivities",
+    "type": "DWord",
+    "value": "0"
+   },
+   {
+    "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+    "name": "UploadUserActivities",
+    "type": "DWord",
+    "value": "0"
+   }
+  ],
+  "services": [],
+  "note": ""
+ },
+ {
+  "id": "win.consumer",
+  "source": "winutil:WPFTweaksConsumerFeatures",
+  "name": "منع التطبيقات الإعلانية المقترحة",
+  "description": "ويندوز ما ينزّل لحاله تطبيقات وألعاب إعلانية مقترحة.",
+  "upstreamDescription": "Stops promoted app installs and reduces app suggestions from Microsoft Store content.",
+  "risk": "low",
+  "minProfile": "safe",
+  "impact": "Small",
+  "evidence": "نظافة للنظام أكثر من الأداء.",
+  "tags": [
+   "background",
+   "privacy"
+  ],
+  "registry": [
+   {
+    "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+    "name": "DisableWindowsConsumerFeatures",
+    "type": "DWord",
+    "value": "1"
+   }
+  ],
+  "services": [],
+  "note": ""
+ },
+ {
+  "id": "win.deliveryopt",
+  "source": "winutil:WPFTweaksDeliveryOptimization",
+  "name": "منع ويندوز من رفع التحديثات بإنترنتك لغيرك",
+  "description": "ويندوز ما يستخدم إنترنتك لرفع التحديثات لأجهزة ثانية — نطاق أكثر لك وقت اللعب أونلاين.",
+  "upstreamDescription": "Stops Windows from using your bandwidth to upload updates to other PCs on the internet or local network.",
+  "risk": "low",
+  "minProfile": "safe",
+  "impact": "Small",
+  "evidence": "يوفّر نطاق الإنترنت. يفيد اللعب أونلاين على اتصال محدود أو أثناء تحديثات كبيرة.",
+  "tags": [
+   "network",
+   "background"
+  ],
+  "registry": [
+   {
+    "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+    "name": "DODownloadMode",
+    "type": "DWord",
+    "value": "0"
+   }
+  ],
+  "services": [],
+  "note": ""
+ },
+ {
+  "id": "win.services",
+  "source": "winutil:WPFTweaksServices",
+  "name": "إيقاف خدمات ويندوز اللي ما تحتاجها",
+  "description": "خدمات في ويندوز (مثل الخرائط والتحليلات) تشتغل فقط عند الحاجة بدل ما تشتغل طول الوقت.",
+  "upstreamDescription": "Sets some services to Manual startup.",
+  "risk": "medium",
+  "minProfile": "extreme",
+  "impact": "Small",
+  "evidence": "الفائدة الأوضح في سرعة الإقلاع وتخفيف الذاكرة؛ أثره على الفريمات صغير غالباً.",
+  "tags": [
+   "ram",
+   "boot",
+   "background"
+  ],
+  "registry": [],
+  "services": [
+   {
+    "name": "CscService",
+    "startup": "Disabled"
+   },
+   {
+    "name": "DiagTrack",
+    "startup": "Disabled"
+   },
+   {
+    "name": "MapsBroker",
+    "startup": "Manual"
+   },
+   {
+    "name": "StorSvc",
+    "startup": "Manual"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "win.telemetry",
+  "source": "winutil:WPFTweaksTelemetry",
+  "name": "إيقاف إرسال بيانات جهازك لمايكروسوفت",
+  "description": "ويندوز يوقف إرسال معلومات استخدام جهازك لمايكروسوفت وخدماتها الخلفية.",
+  "upstreamDescription": "Disables Microsoft Telemetry.",
+  "risk": "medium",
+  "minProfile": "extreme",
+  "impact": "Small",
+  "evidence": "يخفف نشاط الخلفية والإرسال. فائدته للخصوصية أكثر من الفريمات.",
+  "tags": [
+   "background",
+   "privacy"
+  ],
+  "registry": [
+   {
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+    "name": "Enabled",
+    "type": "DWord",
+    "value": "0"
+   },
+   {
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+    "name": "TailoredExperiencesWithDiagnosticDataEnabled",
+    "type": "DWord",
+    "value": "0"
+   },
+   {
+    "path": "HKCU:\\Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy",
+    "name": "HasAccepted",
+    "type": "DWord",
+    "value": "0"
+   },
+   {
+    "path": "HKCU:\\Software\\Microsoft\\Input\\TIPC",
+    "name": "Enabled",
+    "type": "DWord",
+    "value": "0"
+   },
+   {
+    "path": "HKCU:\\Software\\Microsoft\\InputPersonalization",
+    "name": "RestrictImplicitInkCollection",
+    "type": "DWord",
+    "value": "1"
+   },
+   {
+    "path": "HKCU:\\Software\\Microsoft\\InputPersonalization",
+    "name": "RestrictImplicitTextCollection",
+    "type": "DWord",
+    "value": "1"
+   },
+   {
+    "path": "HKCU:\\Software\\Microsoft\\InputPersonalization\\TrainedDataStore",
+    "name": "HarvestContacts",
+    "type": "DWord",
+    "value": "0"
+   },
+   {
+    "path": "HKCU:\\Software\\Microsoft\\Personalization\\Settings",
+    "name": "AcceptedPrivacyPolicy",
+    "type": "DWord",
+    "value": "0"
+   },
+   {
+    "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\DataCollection",
+    "name": "AllowTelemetry",
+    "type": "DWord",
+    "value": "0"
+   },
+   {
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "Start_TrackProgs",
+    "type": "DWord",
+    "value": "0"
+   },
+   {
+    "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+    "name": "PublishUserActivities",
+    "type": "DWord",
+    "value": "0"
+   },
+   {
+    "path": "HKCU:\\Software\\Microsoft\\Siuf\\Rules",
+    "name": "NumberOfSIUFInPeriod",
+    "type": "DWord",
+    "value": "0"
+   },
+   {
+    "path": "HKCU:\\Software\\Microsoft\\Siuf\\Rules",
+    "name": "PeriodInNanoSeconds",
+    "type": "QWord",
+    "value": "<RemoveEntry>"
+   }
+  ],
+  "services": [
+   {
+    "name": "diagtrack",
+    "startup": "Disabled"
+   },
+   {
+    "name": "WerSvc",
+    "startup": "Disabled"
+   }
+  ],
+  "note": "script parts of the upstream tweak are not imported"
+ },
+ {
+  "id": "win.location",
+  "source": "winutil:WPFTweaksLocation",
+  "name": "إيقاف تحديد الموقع",
+  "description": "يوقف خدمة تحديد الموقع اللي تشتغل بالخلفية. ما تحتاجها للألعاب.",
+  "upstreamDescription": "Disables Location Tracking.",
+  "risk": "low",
+  "minProfile": "safe",
+  "impact": "Small",
+  "evidence": "يخفف خدمة خلفية وخصوصية أكثر. ما يأثر على الفريمات.",
+  "tags": [
+   "background",
+   "privacy"
+  ],
+  "registry": [
+   {
+    "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location",
+    "name": "Value",
+    "type": "String",
+    "value": "Deny"
+   },
+   {
+    "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Sensor\\Overrides\\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}",
+    "name": "SensorPermissionState",
+    "type": "DWord",
+    "value": "0"
+   },
+   {
+    "path": "HKLM:\\SYSTEM\\Maps",
+    "name": "AutoUpdateEnabled",
+    "type": "DWord",
+    "value": "0"
+   }
+  ],
+  "services": [
+   {
+    "name": "lfsvc",
+    "startup": "Disabled"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "win.endtask",
+  "source": "winutil:WPFTweaksEndTaskOnTaskbar",
+  "name": "زر «إنهاء المهمة» عند النقر يمين على شريط المهام",
+  "description": "تضغط يمين على أي برنامج معلّق في شريط المهام وتنهيه مباشرة — مفيد إذا علّقت لعبتك.",
+  "upstreamDescription": "Enables option to end task when right-clicking a program in the taskbar.",
+  "risk": "low",
+  "minProfile": "safe",
+  "impact": "Quality",
+  "evidence": "ميزة راحة: تقفل البرنامج المعلّق بنقرتين بدون فتح مدير المهام.",
+  "tags": [
+   "gaming"
+  ],
+  "registry": [
+   {
+    "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings",
+    "name": "TaskbarEndTask",
+    "type": "DWord",
+    "value": "1"
+   }
+  ],
+  "services": [],
+  "note": ""
+ },
+ {
+  "id": "win.devmeta",
+  "source": "winutil:WPFTweaksPreventDeviceMetadataFromNetwork",
+  "name": "منع تنزيل برامج الأجهزة تلقائياً",
+  "description": "ويندوز ما ينزّل لحاله برامج وصور للأجهزة اللي توصلها (ماوس، كيبورد…).",
+  "upstreamDescription": "Prevents additional software from being installed when plugging in devices (e.g. Ads when plugging in a monitor). Poses potential security risk.",
+  "risk": "low",
+  "minProfile": "safe",
+  "impact": "Small",
+  "evidence": "يمنع تنزيلات خلفية عند توصيل الأجهزة. أثره على الأداء صغير.",
+  "tags": [
+   "background",
+   "privacy"
+  ],
+  "registry": [
+   {
+    "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Device Metadata",
+    "name": "PreventDeviceMetadataFromNetwork",
+    "type": "DWord",
+    "value": "1"
+   }
+  ],
+  "services": [],
+  "note": ""
+ },
+ {
+  "id": "win.wpbt",
+  "source": "winutil:WPFTweaksWPBT",
+  "name": "منع تشغيل برامج الشركة المصنّعة المخفية عند الإقلاع",
+  "description": "يمنع الشركة المصنّعة للوحة الأم من تشغيل برامجها تلقائياً مع كل إقلاع بدون ما تعرف.",
+  "upstreamDescription": "If enabled, WPBT allows your computer vendor to execute programs at boot time, such as anti-theft software, software drivers, as well as force install software without user consent. Poses potential security risk.",
+  "risk": "low",
+  "minProfile": "gaming",
+  "impact": "Small",
+  "evidence": "للأمان والخصوصية. لا يؤثر على الفريمات.",
+  "tags": [
+   "privacy"
+  ],
+  "registry": [
+   {
+    "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager",
+    "name": "DisableWpbtExecution",
+    "type": "DWord",
+    "value": "1"
+   }
+  ],
+  "services": [],
+  "note": ""
+ },
+ {
+  "id": "win.mpo",
+  "source": "winutil:WPFMultiplaneOverlay",
+  "name": "علاج وميض أو تقطيع الصورة (MPO)",
+  "description": "يعالج مشاكل الوميض الأسود أو تقطّع الصورة اللي تظهر عند بعض مستخدمي كروت NVIDIA وAMD. لا تفعّله إذا ما عندك مشكلة.",
+  "upstreamDescription": "Multiplane Overlay composes multiple image layers, which can sometimes cause issues with graphics cards. Changes to this preference are applied immediately.",
+  "risk": "low",
+  "minProfile": "extreme",
+  "impact": "Situational",
+  "evidence": "يحل مشكلة معروفة عند بعض الأجهزة فقط (وميض/تقطيع الشاشة). على الأجهزة السليمة لا فائدة منه.",
+  "tags": [
+   "gpu"
+  ],
+  "registry": [
+   {
+    "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\Dwm",
+    "name": "OverlayTestMode",
+    "type": "DWord",
+    "value": "5"
+   },
+   {
+    "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+    "name": "DisableOverlays",
+    "type": "DWord",
+    "value": "<RemoveEntry>"
+   }
+  ],
+  "services": [],
+  "note": ""
+ },
+ {
+  "id": "win.searchindex",
+  "source": "winutil:WPFTweaksDisableSearchIndexing",
+  "name": "إيقاف فهرسة الملفات للبحث",
+  "description": "يوقف ويندوز عن فهرسة ملفاتك بالخلفية. يخفف نشاط القرص. البحث في ويندوز يصير أبطأ شوي.",
+  "upstreamDescription": "Stops and disables the Windows Search service (WSearch) to cut background disk activity, mainly useful on mechanical hard drives. Warning: file searches in Explorer and the Start menu become much slower because Windows no longer maintains a search index. Undo restores the service and starts it again.",
+  "risk": "medium",
+  "minProfile": "extreme",
+  "impact": "Situational",
+  "evidence": "الفائدة أوضح على الهارد (HDD). على SSD الأثر صغير. تكلفته: بحث أبطأ في قائمة ابدأ.",
+  "tags": [
+   "boot",
+   "disk",
+   "background"
+  ],
+  "registry": [],
+  "services": [
+   {
+    "name": "WSearch",
+    "startup": "Disabled"
+   }
+  ],
+  "note": "script parts of the upstream tweak are not imported"
+ }
+]

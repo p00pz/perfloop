@@ -1,0 +1,68 @@
+<Window x:Class="PerfLoop.App.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework" xmlns:c="clr-namespace:PerfLoop.App.Controls"
+        Title="PerfLoop" Width="1180" Height="780" MinWidth="980" MinHeight="680"
+        Background="{StaticResource Bg}" WindowStyle="None" ResizeMode="CanResize" UseLayoutRounding="True" TextOptions.TextRenderingMode="ClearType">
+  <shell:WindowChrome.WindowChrome><shell:WindowChrome CaptionHeight="44" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/></shell:WindowChrome.WindowChrome>
+  <Grid x:Name="Root">
+    <Grid.RowDefinitions><RowDefinition Height="44"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <!-- title bar -->
+    <Grid Grid.Row="0" Grid.ColumnSpan="2" Background="{StaticResource Bg}">
+      <StackPanel Orientation="Horizontal" Margin="22,0,0,0" VerticalAlignment="Center">
+        <Border Width="26" Height="26" CornerRadius="8" Background="{StaticResource Brand}">
+          <Path Data="M3.5,13.5 L8,13.5 L10.2,7 L13.6,19 L16,12 L20.5,12" Stroke="#FFFFFF" StrokeThickness="2.3" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Stretch="Uniform" Width="17" Height="17" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+        <TextBlock Text="PerfLoop" Style="{StaticResource H3}" Margin="10,0,0,0" FontSize="16" VerticalAlignment="Center"/>
+        <TextBlock Text="دكتور جهازك للألعاب" Style="{StaticResource Small}" Margin="10,0,0,0" VerticalAlignment="Center"/></StackPanel>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" FlowDirection="LeftToRight">
+        <Button Style="{StaticResource WinBtn}" Tag="{StaticResource IcMin}" Click="Min_Click" shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
+        <Button Style="{StaticResource WinBtn}" Tag="{StaticResource IcMax}" Click="Max_Click" shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
+        <Button Style="{StaticResource WinBtn}" Tag="{StaticResource IcClose}" Click="Close_Click" shell:WindowChrome.IsHitTestVisibleInChrome="True"/></StackPanel>
+    </Grid>
+    <Grid Grid.Row="1">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="236"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <!-- nav -->
+      <Border Background="{StaticResource Surface}" BorderBrush="{StaticResource Line}" BorderThickness="1,0,0,0" Padding="16,18">
+        <DockPanel LastChildFill="False">
+          <StackPanel DockPanel.Dock="Top">
+            <RadioButton x:Name="NavHome" Style="{StaticResource NavItem}" Tag="{StaticResource IcHome}" Content="دكتور جهازك" GroupName="nav" IsChecked="True" Click="Nav_Click"/>
+            <RadioButton x:Name="NavOpt" Style="{StaticResource NavItem}" Tag="{StaticResource IcBolt}" Content="تسريع الألعاب" GroupName="nav" Click="Nav_Click"/>
+            <RadioButton x:Name="NavMon" Style="{StaticResource NavItem}" Tag="{StaticResource IcPulse}" Content="مراقبة مباشرة" GroupName="nav" Click="Nav_Click"/>
+            <RadioButton x:Name="NavProof" Style="{StaticResource NavItem}" Tag="{StaticResource IcBars}" Content="جرّب الفرق" GroupName="nav" Click="Nav_Click"/>
+            <RadioButton x:Name="NavTools" Style="{StaticResource NavItem}" Tag="{StaticResource IcTool}" Content="أدوات" GroupName="nav" Click="Nav_Click"/>
+          </StackPanel>
+          <Border DockPanel.Dock="Bottom" Style="{StaticResource CardBox}" Padding="14" CornerRadius="14" Background="{StaticResource Card}">
+            <StackPanel><TextBlock Text="تحسيناتك" Style="{StaticResource H3}" FontSize="13.5"/>
+              <TextBlock x:Name="TxtUndo" Style="{StaticResource Small}" Margin="0,4,0,0" Text="ما طبّقنا شيء بعد. أي تغيير يتراجع بضغطة."/></StackPanel></Border>
+        </DockPanel>
+      </Border>
+      <!-- page host -->
+      <ContentControl x:Name="Host" Grid.Column="1" Margin="0"/>
+      <!-- toast -->
+      <Border x:Name="ToastBox" Grid.Column="1" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,28" Padding="22,13" CornerRadius="14" Opacity="0" IsHitTestVisible="False"
+              Background="#1D2434" BorderBrush="{StaticResource Line}" BorderThickness="1">
+        <StackPanel Orientation="Horizontal"><Ellipse x:Name="ToastDot" Width="10" Height="10" Fill="{StaticResource Good}" VerticalAlignment="Center"/>
+          <TextBlock x:Name="ToastText" Margin="12,0,0,0" Style="{StaticResource H3}" TextWrapping="NoWrap"/></StackPanel></Border>
+    </Grid>
+    <!-- busy overlay: shown while a long job runs, so the app never looks frozen -->
+    <Grid x:Name="BusyLayer" Grid.RowSpan="2" Visibility="Collapsed" Background="#A6050609">
+      <Border Style="{StaticResource CardBox}" MinWidth="340" VerticalAlignment="Center" HorizontalAlignment="Center" Background="#151A24" Padding="40,32">
+        <StackPanel HorizontalAlignment="Center">
+          <c:Spinner Width="56" Height="56" Thickness="6" ArcBrush="{StaticResource Brand}" HorizontalAlignment="Center"/>
+          <TextBlock x:Name="BusyText" Style="{StaticResource H3}" Margin="0,20,0,0" TextAlignment="Center" HorizontalAlignment="Center"/>
+          <TextBlock Text="لحظات… لا تغلق التطبيق" Style="{StaticResource Small}" Margin="0,6,0,0" HorizontalAlignment="Center"/></StackPanel></Border>
+    </Grid>
+    <!-- confirm dialog -->
+    <Grid x:Name="DlgLayer" Grid.RowSpan="2" Visibility="Collapsed" Background="#B2050609">
+      <Border Style="{StaticResource CardBox}" Width="520" MaxHeight="620" VerticalAlignment="Center" HorizontalAlignment="Center" Background="#151A24" Padding="30">
+        <StackPanel>
+          <TextBlock x:Name="DlgTitle" Style="{StaticResource H2}"/>
+          <TextBlock x:Name="DlgBody" Style="{StaticResource Body}" Margin="0,8,0,0"/>
+          <ScrollViewer MaxHeight="260" Margin="0,16,0,0"><ItemsControl x:Name="DlgList"><ItemsControl.ItemTemplate><DataTemplate>
+            <StackPanel Orientation="Horizontal" Margin="0,5"><Ellipse Width="6" Height="6" Fill="{StaticResource Accent}" VerticalAlignment="Center" Margin="0,0,0,0"/>
+              <TextBlock Text="{Binding}" Margin="12,0,0,0" Style="{StaticResource Body}" Foreground="{StaticResource Fg}"/></StackPanel></DataTemplate></ItemsControl.ItemTemplate></ItemsControl></ScrollViewer>
+          <StackPanel Orientation="Horizontal" Margin="0,24,0,0">
+            <Button x:Name="DlgOk" Style="{StaticResource PrimaryButton}" Click="DlgOk_Click"/>
+            <Button x:Name="DlgCancelBtn" Content="إلغاء" Style="{StaticResource GhostButton}" Margin="12,0,0,0" Click="DlgCancel_Click"/></StackPanel>
+        </StackPanel></Border>
+    </Grid>
+  </Grid>
+</Window>
