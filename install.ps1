@@ -2,7 +2,7 @@
   PerfLoop one-line installer.
 
   Run in PowerShell:
-      irm https://raw.githubusercontent.com/__REPO__/main/install.ps1 | iex
+      irm https://raw.githubusercontent.com/p00pz/perfloop/main/install.ps1 | iex
 
   What it does (read it - it is short):
     1. asks GitHub for the latest PerfLoop release
@@ -18,7 +18,7 @@ param([switch]$Portable)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference    = 'SilentlyContinue'      # makes Invoke-WebRequest much faster in Windows PowerShell 5.1
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-$repo = '__REPO__'
+$repo = 'p00pz/perfloop'
 
 function Say($m, $c = 'Cyan') { Write-Host $m -ForegroundColor $c }
 

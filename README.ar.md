@@ -7,7 +7,7 @@
 ### دكتور جهازك للألعاب — مجاني.
 **يكتشف وش اللي يبطّئ ألعابك فعلاً، يصلحه بأمان، ويثبت لك النتيجة بالأرقام.**
 
-[![تحميل](https://img.shields.io/github/v/release/__REPO__?label=Download&style=for-the-badge&color=6C5CE7)](https://github.com/__REPO__/releases/latest)
+[![تحميل](https://img.shields.io/github/v/release/p00pz/perfloop?label=Download&style=for-the-badge&color=6C5CE7)](https://github.com/p00pz/perfloop/releases/latest)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
 ![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=for-the-badge&logo=windows11&logoColor=white)
 
@@ -28,13 +28,13 @@
 </div>
 
 ```powershell
-irm https://raw.githubusercontent.com/__REPO__/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/p00pz/perfloop/main/install.ps1 | iex
 ```
 
 <div dir="rtl">
 
 بس كذا. السكربت ينزّل آخر إصدار، **يتأكد من سلامة الملف (SHA-256)**، ويفتح لك المثبّت العادي.
-تفضّل بالنقر؟ **[نزّل PerfLoop-Setup.exe](https://github.com/__REPO__/releases/latest)** من صفحة الإصدارات. وفيه نسخة بدون تثبيت (`PerfLoop-portable.zip`).
+تفضّل بالنقر؟ **[نزّل PerfLoop-Setup.exe](https://github.com/p00pz/perfloop/releases/latest)** من صفحة الإصدارات. وفيه نسخة بدون تثبيت (`PerfLoop-portable.zip`).
 
 > السكربت قصير ومقروء — [اقرأه قبل لا تشغّله](install.ps1). التطبيق يحتاج صلاحية المسؤول (لقراءة الحساسات وتغيير إعدادات ويندوز)، فويندوز بيسألك مرة وحدة.
 

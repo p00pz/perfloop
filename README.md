@@ -7,8 +7,8 @@
 ### The free PC doctor for gamers.
 **Find what's really slowing your games. Fix it safely. See the proof.**
 
-[![Download](https://img.shields.io/github/v/release/__REPO__?label=Download&style=for-the-badge&color=6C5CE7)](https://github.com/__REPO__/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/__REPO__/total?style=for-the-badge&color=00B894)](https://github.com/__REPO__/releases)
+[![Download](https://img.shields.io/github/v/release/p00pz/perfloop?label=Download&style=for-the-badge&color=6C5CE7)](https://github.com/p00pz/perfloop/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/p00pz/perfloop/total?style=for-the-badge&color=00B894)](https://github.com/p00pz/perfloop/releases)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
 ![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=for-the-badge&logo=windows11&logoColor=white)
 
@@ -27,11 +27,11 @@
 Open **PowerShell** (press <kbd>Win</kbd>, type `powershell`, Enter) and paste:
 
 ```powershell
-irm https://raw.githubusercontent.com/__REPO__/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/p00pz/perfloop/main/install.ps1 | iex
 ```
 
 That's it. It downloads the latest release, **verifies its checksum**, and opens the normal installer.
-Prefer clicking? **[Download PerfLoop-Setup.exe](https://github.com/__REPO__/releases/latest)** from the Releases page.
+Prefer clicking? **[Download PerfLoop-Setup.exe](https://github.com/p00pz/perfloop/releases/latest)** from the Releases page.
 No-install version: the `PerfLoop-portable.zip` on the same page (or add `-Portable` to the script).
 
 > The script is ~50 readable lines — [read it first](install.ps1) if you like. PerfLoop needs administrator rights (to read sensors and change Windows settings), so Windows will ask once.
