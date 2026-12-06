@@ -7,9 +7,9 @@
 ### دكتور جهازك للألعاب — مجاني بالكامل
 **يكتشف وش اللي يبطّئ ألعابك فعلاً، يصلحه بأمان، ويثبت لك النتيجة بالأرقام.**
 
-[![تحميل](https://img.shields.io/github/v/release/p00pz/perfloop?label=%D8%A2%D8%AE%D8%B1%20%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1&style=for-the-badge&color=6C5CE7)](https://github.com/p00pz/perfloop/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/p00pz/perfloop/total?style=for-the-badge&color=00B894&label=%D8%AA%D9%86%D8%B2%D9%8A%D9%84%D8%A7%D8%AA)](https://github.com/p00pz/perfloop/releases)
-[![License](https://img.shields.io/badge/MIT-%D9%85%D9%81%D8%AA%D9%88%D8%AD%20%D8%A7%D9%84%D9%85%D8%B5%D8%AF%D8%B1-blue?style=for-the-badge)](LICENSE)
+[![تحميل](https://img.shields.io/github/v/release/p00pz/perfloop?label=Latest&style=for-the-badge&color=6C5CE7)](https://github.com/p00pz/perfloop/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/p00pz/perfloop/total?style=for-the-badge&color=00B894&label=Downloads)](https://github.com/p00pz/perfloop/releases)
+[![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
 ![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=for-the-badge&logo=windows11&logoColor=white)
 
 **العربية** · [English](README.en.md)
