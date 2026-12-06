@@ -37,6 +37,7 @@ public static class TweakCatalog
                 Services = d.services.Select(x => new ServiceOp(x.name, x.startup)).ToList(),
             });
         list.AddRange(Own());
+        foreach (var t in list) t.How = TweakHow.For(t.Id);
         return list.Where(t => !(t.LaptopUnsafe && SystemFacts.IsLaptop)).ToList();
     }
 
@@ -73,7 +74,7 @@ public static class TweakCatalog
         {
             Id = "own.startupdelay", Source = "win11debloat", Name = Loc.T("تشغيل برامج البداية فوراً بدون تأخير"),
             Description = Loc.T("ويندوز يؤخّر تشغيل برامجك بعد الدخول بعدة ثواني عمداً. هذا يلغي التأخير فتجهز سطح المكتب أسرع."),
-            Evidence = Loc.T("إعداد موثّق في ويندوز (Serialize) ويستخدمه Win11Debloat. يسرّع جهوزية سطح المكتب بعد الدخول، وما يأثر على الفريمات."),
+            Evidence = Loc.T("إعداد موثّق في ويندوز (Serialize). يسرّع جهوزية سطح المكتب بعد الدخول، وما يأثر على الفريمات."),
             Risk = Risk.Low, MinProfile = Profile.Safe, Impact = Impact.Small, Tags = new[] { "boot" },
             Registry = { new(@"HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Serialize", "StartupDelayInMSec", "DWord", "0") },
         };

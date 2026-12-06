@@ -78,12 +78,26 @@ public partial class OptimizePage : UserControl
             tx.Children.Add(new TextBlock { Text = t.Description, Style = (Style)FindResource("Body"), Margin = new Thickness(0, 3, 0, 0) });
             // the honest details (how much it really helps + where it comes from) are one click away instead of always on screen
             var (impTxt, _) = t.Impact switch { Impact.Situational => (Loc.T("فايدته تختلف حسب جهازك ولعبتك"), 0), Impact.Quality => (Loc.T("للراحة وليس للفريمات"), 0), Impact.Unproven => (Loc.T("ما في دليل قوي على فايدته"), 0), _ => (Loc.T("فرقه صغير على الفريمات"), 0) };
-            var srcName = t.Source.StartsWith("winutil") ? "WinUtil" : t.Source.StartsWith("win11debloat") ? "Win11Debloat" : "PerfLoop";
             var details = new StackPanel { Visibility = Visibility.Collapsed, Margin = new Thickness(0, 8, 0, 0) };
+            if (t.How.Length > 0)
+            {
+                details.Children.Add(new TextBlock { Text = Loc.T("كيف يشتغل؟"), Style = (Style)FindResource("Small"), FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 2) });
+                details.Children.Add(new TextBlock { Text = t.How, Style = (Style)FindResource("Small"), Margin = new Thickness(0, 0, 0, 8) });
+            }
+            // the exact values that change, read from the tweak itself so it can never drift from what is really applied
+            var changes = t.Registry.Select(r => r.Path.Split('\\')[^1] + "\\" + r.Name + " = " + (r.Value == RegistryOp.RemoveEntry ? "(removed)" : r.Value))
+                .Concat(t.Services.Select(s => "service " + s.Name + " -> " + s.Startup))
+                .Concat(t.Commands.Select(c => c.Exe + " " + c.ApplyArgs))
+                .Concat(t.PowerScheme is null ? Array.Empty<string>() : new[] { "power plan -> High performance" }).ToList();
+            if (changes.Count > 0)
+            {
+                details.Children.Add(new TextBlock { Text = Loc.T("ما يتغيّر بالضبط:"), Style = (Style)FindResource("Small"), FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 2) });
+                details.Children.Add(new TextBlock { Text = string.Join(Environment.NewLine, changes.Take(6)), Style = (Style)FindResource("Small"), FontFamily = new FontFamily("Consolas"), FontSize = 11.5, FlowDirection = FlowDirection.LeftToRight, TextWrapping = TextWrapping.Wrap, Foreground = UiKit.Res("Muted"), Margin = new Thickness(0, 0, 0, changes.Count > 6 ? 2 : 8) });
+                if (changes.Count > 6) details.Children.Add(new TextBlock { Text = Loc.F("و {0} تغييرات أخرى", changes.Count - 6), Style = (Style)FindResource("Small"), Foreground = UiKit.Res("Muted"), Margin = new Thickness(0, 0, 0, 8) });
+            }
             details.Children.Add(new TextBlock { Text = Loc.T("كم يفيد فعلاً؟ ") + impTxt + (t.Evidence.Length > 0 ? ". " + t.Evidence : ""), Style = (Style)FindResource("Small"), Foreground = UiKit.Res("Muted") });
-            details.Children.Add(new TextBlock { Text = Loc.T("المصدر: ") + srcName, Style = (Style)FindResource("Small"), Margin = new Thickness(0, 4, 0, 0) });
-            var more = new TextBlock { Text = Loc.T("كم يفيد فعلاً؟"), TextDecorations = TextDecorations.Underline, Style = (Style)FindResource("Small"), Foreground = UiKit.Res("Accent"), Cursor = System.Windows.Input.Cursors.Hand, Margin = new Thickness(0, 8, 0, 0), HorizontalAlignment = HorizontalAlignment.Left };
-            more.MouseLeftButtonUp += (_, _) => { bool open = details.Visibility != Visibility.Visible; details.Visibility = open ? Visibility.Visible : Visibility.Collapsed; more.Text = open ? Loc.T("إخفاء التفاصيل") : Loc.T("كم يفيد فعلاً؟"); };
+            var more = new TextBlock { Text = Loc.T("كيف يشتغل وكم يفيد؟"), TextDecorations = TextDecorations.Underline, Style = (Style)FindResource("Small"), Foreground = UiKit.Res("Accent"), Cursor = System.Windows.Input.Cursors.Hand, Margin = new Thickness(0, 8, 0, 0), HorizontalAlignment = HorizontalAlignment.Left };
+            more.MouseLeftButtonUp += (_, _) => { bool open = details.Visibility != Visibility.Visible; details.Visibility = open ? Visibility.Visible : Visibility.Collapsed; more.Text = open ? Loc.T("إخفاء التفاصيل") : Loc.T("كيف يشتغل وكم يفيد؟"); };
             tx.Children.Add(more); tx.Children.Add(details);
             var note = new TextBlock { Style = (Style)FindResource("Small"), Margin = new Thickness(0, 4, 0, 0), Visibility = Visibility.Collapsed };
             tx.Children.Add(note); _notes[t.Id] = note;

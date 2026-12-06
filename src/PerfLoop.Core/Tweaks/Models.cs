@@ -31,6 +31,8 @@ public sealed class Tweak
     /// <summary>If set, activates this power scheme GUID (previous one is journaled).</summary>
     public string? PowerScheme { get; init; }
     public string Note { get; init; } = "";
+    /// <summary>Plain explanation of what the tweak changes in Windows and what that does (Arabic, shown under "كيف يشتغل؟").</summary>
+    public string How { get; set; } = "";
     public Impact Impact { get; init; } = Impact.Small;
     /// <summary>One honest sentence on expected effect + what the evidence says (Arabic, shown to the user).</summary>
     public string Evidence { get; init; } = "";

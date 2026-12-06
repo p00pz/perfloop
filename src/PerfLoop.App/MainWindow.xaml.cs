@@ -64,6 +64,14 @@ public partial class MainWindow : Window, IUiHost
             var enc = new System.Windows.Media.Imaging.PngBitmapEncoder(); enc.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(rtb));
             using var f = File.Create(Path.Combine(dir, p + ".png")); enc.Save(f);
         }
+        // expanded tweak cards (the "how it works" text) for review
+        Navigate("opt"); await Task.Delay(600);
+        static IEnumerable<T> Find<T>(DependencyObject d) where T : DependencyObject { for (int k = 0; k < System.Windows.Media.VisualTreeHelper.GetChildrenCount(d); k++) { var c = System.Windows.Media.VisualTreeHelper.GetChild(d, k); if (c is T x) yield return x; foreach (var y in Find<T>(c)) yield return y; } }
+        foreach (var tb in Find<TextBlock>(this).Where(x => x.Text == Loc.T("كيف يشتغل وكم يفيد؟")).Take(3).ToList())
+            tb.RaiseEvent(new System.Windows.Input.MouseButtonEventArgs(System.Windows.Input.Mouse.PrimaryDevice, 0, System.Windows.Input.MouseButton.Left) { RoutedEvent = UIElement.MouseLeftButtonUpEvent });
+        await Task.Delay(500); UpdateLayout();
+        { var rtb = new System.Windows.Media.Imaging.RenderTargetBitmap((int)ActualWidth, (int)ActualHeight, 96, 96, System.Windows.Media.PixelFormats.Pbgra32); rtb.Render(this);
+          var enc = new System.Windows.Media.Imaging.PngBitmapEncoder(); enc.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(rtb)); using var f2 = File.Create(Path.Combine(dir, "opt-open.png")); enc.Save(f2); }
         // synthetic "problems" state so the review can see the red/amber layout
         Svc.Monitor.Stop(); Navigate("home"); await Task.Delay(400);
         if (Svc.Monitor.Latest is { } lat)

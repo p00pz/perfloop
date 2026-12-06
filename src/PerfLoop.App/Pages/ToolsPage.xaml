@@ -36,7 +36,7 @@
 
     <Border Style="{StaticResource CardBox}" Margin="0,16,0,0"><StackPanel>
       <TextBlock Text="برامج ويندوز الجاهزة اللي ما تحتاجها" Style="{StaticResource H2}"/>
-      <TextBlock Text="ويندوز ينزّل معه ألعاباً وتطبيقات إعلانية (Candy Crush، TikTok، أخبار…). نبحث عنها في جهازك وتختار اللي تبي تحذفه. تقدر تنزّلها من متجر مايكروسوفت لو احتجتها. القائمة من مشروع Win11Debloat." Style="{StaticResource Small}" Margin="0,2,0,12" TextWrapping="Wrap"/>
+      <TextBlock Text="ويندوز ينزّل معه ألعاباً وتطبيقات إعلانية (Candy Crush، TikTok، أخبار…). نبحث عنها في جهازك وتختار اللي تبي تحذفه. تقدر تنزّلها من متجر مايكروسوفت لو احتجتها." Style="{StaticResource Small}" Margin="0,2,0,12" TextWrapping="Wrap"/>
       <StackPanel x:Name="AppxList"/>
       <StackPanel Orientation="Horizontal" Margin="0,8,0,0"><Button x:Name="BtnAppxScan" Content="ابحث عنها" Style="{StaticResource GhostButton}" Click="AppxScan_Click"/>
         <Button x:Name="BtnAppxRemove" Content="احذف المحدد" Style="{StaticResource PrimaryButton}" Margin="12,0,0,0" Visibility="Collapsed" Click="AppxRemove_Click"/></StackPanel></StackPanel></Border>

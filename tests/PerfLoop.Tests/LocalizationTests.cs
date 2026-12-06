@@ -52,6 +52,26 @@ public class LocalizationTests
     }
 
     [Fact]
+    public void Every_tweak_explains_how_it_works_and_never_names_a_source()
+    {
+        var was = Loc.Lang;
+        try
+        {
+            foreach (var lang in new[] { "ar", "en" })
+            {
+                Loc.Lang = lang;
+                foreach (var t in TweakCatalog.Load())
+                {
+                    Assert.True(t.How.Length > 20, $"{t.Id} has no 'how it works' text ({lang})");
+                    foreach (var text in new[] { t.Name, t.Description, t.Evidence, t.Note, t.How })
+                        Assert.DoesNotMatch(new Regex("winutil|win11debloat|titus|raphire", RegexOptions.IgnoreCase), text ?? "");
+                }
+            }
+        }
+        finally { Loc.Lang = was; }
+    }
+
+    [Fact]
     public void Saved_result_round_trips()
     {
         var path = Path.Combine(Path.GetTempPath(), "perfloop-test-" + Guid.NewGuid().ToString("N") + ".json");
