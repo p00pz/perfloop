@@ -14,7 +14,7 @@
         <StackPanel x:Name="NetOut" Margin="0,14,0,0"/></StackPanel></Border>
     <Border Style="{StaticResource CardBox}" Margin="0,16,0,0">
       <StackPanel><TextBlock Text="أكثر البرامج استهلاكاً للمعالج" Style="{StaticResource H2}"/>
-        <TextBlock Text="لو شفت برنامج غير لعبتك ياخذ نسبة عالية — هذا اللي ينافس لعبتك. تقدر تقفله من «دكتور جهازك»." Style="{StaticResource Small}" Margin="0,2,0,14"/>
+        <TextBlock Text="لو شفت برنامج غير لعبتك ياخذ نسبة عالية — هذا اللي ينافس لعبتك. تقدر تقفله من «فحص الأداء»." Style="{StaticResource Small}" Margin="0,2,0,14"/>
         <StackPanel x:Name="Procs"/></StackPanel></Border>
   </StackPanel></ScrollViewer>
 </UserControl>

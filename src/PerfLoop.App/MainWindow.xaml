@@ -11,7 +11,7 @@
         <Border Width="26" Height="26" CornerRadius="8" Background="{StaticResource Brand}">
           <Path Data="M3.5,13.5 L8,13.5 L10.2,7 L13.6,19 L16,12 L20.5,12" Stroke="#FFFFFF" StrokeThickness="2.3" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Stretch="Uniform" Width="17" Height="17" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
         <TextBlock Text="PerfLoop" Style="{StaticResource H3}" Margin="10,0,0,0" FontSize="16" VerticalAlignment="Center"/>
-        <TextBlock Text="دكتور جهازك للألعاب" Style="{StaticResource Small}" Margin="10,0,0,0" VerticalAlignment="Center"/></StackPanel>
+        <TextBlock Text="فحص وتحسين أداء الألعاب" Style="{StaticResource Small}" Margin="10,0,0,0" VerticalAlignment="Center"/></StackPanel>
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" FlowDirection="LeftToRight">
         <Button Style="{StaticResource WinBtn}" Tag="{StaticResource IcMin}" Click="Min_Click" shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
         <Button Style="{StaticResource WinBtn}" Tag="{StaticResource IcMax}" Click="Max_Click" shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
@@ -23,7 +23,7 @@
       <Border Background="{StaticResource Surface}" BorderBrush="{StaticResource Line}" BorderThickness="1,0,0,0" Padding="16,18">
         <DockPanel LastChildFill="False">
           <StackPanel DockPanel.Dock="Top">
-            <RadioButton x:Name="NavHome" Style="{StaticResource NavItem}" Tag="{StaticResource IcHome}" Content="دكتور جهازك" GroupName="nav" IsChecked="True" Click="Nav_Click"/>
+            <RadioButton x:Name="NavHome" Style="{StaticResource NavItem}" Tag="{StaticResource IcHome}" Content="فحص الأداء" GroupName="nav" IsChecked="True" Click="Nav_Click"/>
             <RadioButton x:Name="NavOpt" Style="{StaticResource NavItem}" Tag="{StaticResource IcBolt}" Content="تسريع الألعاب" GroupName="nav" Click="Nav_Click"/>
             <RadioButton x:Name="NavMon" Style="{StaticResource NavItem}" Tag="{StaticResource IcPulse}" Content="مراقبة مباشرة" GroupName="nav" Click="Nav_Click"/>
             <RadioButton x:Name="NavProof" Style="{StaticResource NavItem}" Tag="{StaticResource IcBars}" Content="جرّب الفرق" GroupName="nav" Click="Nav_Click"/>

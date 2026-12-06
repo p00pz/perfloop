@@ -12,7 +12,7 @@
     <Version>1.0.0</Version>
     <Product>PerfLoop</Product>
     <Company>PerfLoop</Company>
-    <Description>PerfLoop - free PC doctor for gamers</Description>
+    <Description>PerfLoop - game performance check and tuning</Description>
   </PropertyGroup>
   <ItemGroup>
     <Resource Include="Fonts\*.ttf" />

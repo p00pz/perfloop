@@ -4,7 +4,7 @@
 
 # PerfLoop
 
-### The free PC doctor for gamers.
+### Free game-performance check & tuning for Windows.
 **Find what's really slowing your games. Fix it safely. See the proof.**
 
 [![Download](https://img.shields.io/github/v/release/p00pz/perfloop?label=Download&style=for-the-badge&color=6C5CE7)](https://github.com/p00pz/perfloop/releases/latest)
@@ -14,7 +14,7 @@
 
 [العربية](README.md) · **English**
 
-<img src="docs/en-home.png" width="780" alt="PerfLoop PC doctor screen">
+<img src="docs/en-home.png" width="780" alt="PerfLoop performance check screen">
 
 <sub>Preview with sample data. Arabic and English included — the language follows Windows, or pick it in Tools.</sub>
 

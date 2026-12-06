@@ -4,7 +4,7 @@
 
 # PerfLoop
 
-### دكتور جهازك للألعاب — مجاني بالكامل
+### فحص وتحسين أداء الألعاب على ويندوز — مجاني بالكامل
 **يكتشف وش اللي يبطّئ ألعابك فعلاً، يصلحه بأمان، ويثبت لك النتيجة بالأرقام.**
 
 [![تحميل](https://img.shields.io/github/v/release/p00pz/perfloop?label=Latest&style=for-the-badge&color=6C5CE7)](https://github.com/p00pz/perfloop/releases/latest)
