@@ -32,7 +32,7 @@ irm https://raw.githubusercontent.com/p00pz/perfloop/main/install.ps1 | iex
 
 That's it. It downloads the latest release, **verifies its checksum**, and opens the normal installer.
 Prefer clicking? **[Download PerfLoop-Setup.exe](https://github.com/p00pz/perfloop/releases/latest)** from the Releases page.
-No-install version: the `PerfLoop-portable.zip` on the same page (or add `-Portable` to the script).
+No-install version: the `PerfLoop-portable.zip` on the same page.
 
 > The script is ~50 readable lines — [read it first](install.ps1) if you like. PerfLoop needs administrator rights (to read sensors and change Windows settings), so Windows will ask once.
 
