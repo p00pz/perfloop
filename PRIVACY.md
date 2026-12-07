@@ -7,4 +7,4 @@ Network use, all user-triggered:
 - **Enable reading** (Tools page): runs `winget install namazso.PawnIO` after you confirm.
 
 Local data: `%ProgramData%\PerfLoop\journal.json` (the undo journal of every setting changed) and `perfloop.log`.
-Both stay on your PC and are removed on uninstall (the uninstaller first offers to revert your changes).
+Both stay on your PC. The uninstaller first offers to revert your changes and removes this folder once that revert has succeeded. If you decline it, or the revert fails, the folder is kept so the journal can still undo your changes later; delete `%ProgramData%\PerfLoop` yourself if you do not want it.

@@ -65,6 +65,8 @@ PerfLoop is built on one principle: **it only promises what it can measure.** It
 <details><summary><b>Is it safe?</b></summary>
 
 Every change goes through a journaled engine: the original value is stored, the new value is read back from Windows to confirm it landed, and anything Windows refuses is rolled back automatically. All 20 tweaks were applied, verified and reverted on a real PC as part of testing.
+
+Two things in **Tools** cannot be undone, and PerfLoop asks before doing them: deleting old temporary files, and removing Windows' pre-installed promo apps (you can reinstall those from the Microsoft Store).
 </details>
 
 <details><summary><b>A note about the SmartScreen message</b></summary>
@@ -86,7 +88,7 @@ Settings → Apps → PerfLoop → Uninstall. It offers to revert every setting 
 
 ```powershell
 dotnet build            # .NET 8 SDK, Windows
-dotnet test             # 93 tests
+dotnet test             # 104 tests
 powershell -File installer\build.ps1   # builds release\PerfLoop-Setup-*.exe + portable zip (needs Inno Setup 6)
 ```
 

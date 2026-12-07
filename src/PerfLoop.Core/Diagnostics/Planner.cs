@@ -10,6 +10,8 @@ public static class Planner
     /// <summary>
     /// Picks tweaks for a profile: everything whose MinProfile ≤ profile, plus tweaks recommended by findings
     /// (as long as their risk is acceptable for the profile). Already-applied tweaks are skipped.
+    /// A finding never pulls in a tweak labelled <see cref="Impact.Unproven"/> above the chosen profile: the app tells the user
+    /// those are optional and to measure first, so they stay an explicit opt-in (the maximum profile, or the switch itself).
     /// </summary>
     public static IReadOnlyList<PlannedTweak> Plan(IEnumerable<Tweak> catalog, IEnumerable<Finding> findings, Profile profile, Func<Tweak, bool> isApplied)
     {
@@ -19,7 +21,7 @@ public static class Planner
         foreach (var t in catalog)
         {
             if (t.Risk > maxRisk || isApplied(t)) continue;
-            if (byFinding.TryGetValue(t.Id, out var why)) plan.Add(new(t, Loc.T("مُوصى به بسبب: ") + why));
+            if (byFinding.TryGetValue(t.Id, out var why) && (t.Impact != Impact.Unproven || t.MinProfile <= profile)) plan.Add(new(t, Loc.T("مُوصى به بسبب: ") + why));
             else if (t.MinProfile <= profile) plan.Add(new(t, Loc.F("ضمن ملف «{0}»", profile)));
         }
         return plan;

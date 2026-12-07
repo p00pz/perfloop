@@ -12,9 +12,9 @@ PICK = {
  'WPFTweaksDisableBGapps':     ('win.bgapps',      'منع تطبيقات ويندوز من الشغل بالخلفية',           'low',    'safe',    ['ram','background'], False),
  'WPFTweaksActivity':          ('win.activity',    'إيقاف تسجيل نشاطك في ويندوز',                    'low',    'safe',    ['background','privacy'], False),
  'WPFTweaksConsumerFeatures':  ('win.consumer',    'منع التطبيقات الإعلانية المقترحة',               'low',    'safe',    ['background','privacy'], False),
- 'WPFTweaksDeliveryOptimization': ('win.deliveryopt','منع ويندوز من رفع التحديثات بإنترنتك لغيرك',    'low',    'safe',    ['network','background'], False),
+ 'WPFTweaksDeliveryOptimization': ('win.deliveryopt','منع مشاركة التحديثات مع أجهزة ثانية',    'low',    'safe',    ['network','background'], False),
  'WPFTweaksServices':          ('win.services',    'إيقاف خدمات ويندوز اللي ما تحتاجها',              'medium', 'extreme', ['ram','boot','background'], False),
- 'WPFTweaksTelemetry':         ('win.telemetry',   'إيقاف إرسال بيانات جهازك لمايكروسوفت',           'medium', 'extreme', ['background','privacy'], False),
+ 'WPFTweaksTelemetry':         ('win.telemetry',   'تقليل جمع بيانات الاستخدام والإعلانات المخصصة',           'medium', 'extreme', ['background','privacy'], False),
  'WPFTweaksLocation':          ('win.location',    'إيقاف تحديد الموقع',                              'low',    'safe',    ['background','privacy'], False),
  'WPFTweaksEndTaskOnTaskbar':  ('win.endtask',     'زر «إنهاء المهمة» عند النقر يمين على شريط المهام', 'low',   'safe',    ['gaming'], False),
  'WPFTweaksPreventDeviceMetadataFromNetwork': ('win.devmeta','منع تنزيل برامج الأجهزة تلقائياً',    'low',    'safe',    ['background','privacy'], False),
@@ -27,10 +27,10 @@ AR_DESC = {
  'win.mouseaccel':  'الماوس يتحرك نفس المسافة دائماً مهما كانت سرعة يدك — تصويب أدق في ألعاب الـFPS. يتطبق فوراً.',
  'win.bgapps':      'تطبيقات المتجر تتوقف عن الشغل وأنت ما تستخدمها، فتتحرر ذاكرة ومعالج للعبة.',
  'win.activity':    'ويندوز يوقف تسجيل البرامج والملفات اللي فتحتها — يخفف شغل الخلفية.',
- 'win.consumer':    'ويندوز ما ينزّل لحاله تطبيقات وألعاب إعلانية مقترحة.',
- 'win.deliveryopt': 'ويندوز ما يستخدم إنترنتك لرفع التحديثات لأجهزة ثانية — نطاق أكثر لك وقت اللعب أونلاين.',
+ 'win.consumer':    'يطلب من ويندوز ألا ينزّل لحاله تطبيقات وألعاب إعلانية مقترحة.',
+ 'win.deliveryopt': 'ويندوز يقدر يشارك أجزاء التحديثات مع أجهزة ثانية (افتراضياً داخل شبكتك فقط). هنا يحمّلها من مايكروسوفت فقط ولا يرفع شيئاً لغيرك.',
  'win.services':    'خدمات في ويندوز (مثل الخرائط والتحليلات) تشتغل فقط عند الحاجة بدل ما تشتغل طول الوقت.',
- 'win.telemetry':   'ويندوز يوقف إرسال معلومات استخدام جهازك لمايكروسوفت وخدماتها الخلفية.',
+ 'win.telemetry':   'يطفئ معرّف الإعلانات والتجارب المخصصة وتجميع نصوص الكتابة، ويوقف خدمات التتبع وتقارير الأعطال. بيانات التشخيص الإلزامية تبقى: مايكروسوفت ما تتيح إيقافها كاملاً في Home وPro.',
  'win.location':    'يوقف خدمة تحديد الموقع اللي تشتغل بالخلفية. ما تحتاجها للألعاب.',
  'win.endtask':     'تضغط يمين على أي برنامج معلّق في شريط المهام وتنهيه مباشرة — مفيد إذا علّقت لعبتك.',
  'win.devmeta':     'ويندوز ما ينزّل لحاله برامج وصور للأجهزة اللي توصلها (ماوس، كيبورد…).',
@@ -44,10 +44,10 @@ EVIDENCE = {
  'win.mouseaccel':  ('Quality', 'ما يغيّر عدد الفريمات. يعطيك تصويباً ثابتاً ومتوقعاً.'),
  'win.bgapps':      ('Small', 'يوفّر قدراً صغيراً من الذاكرة. ما نتوقع فرقاً واضحاً في الفريمات إذا رامك كافية.'),
  'win.activity':    ('Small', 'فائدته للخصوصية ونظافة الخلفية أكثر من الأداء.'),
- 'win.consumer':    ('Small', 'نظافة للنظام أكثر من الأداء.'),
- 'win.deliveryopt': ('Small', 'يوفّر نطاق الإنترنت. يفيد اللعب أونلاين على اتصال محدود أو أثناء تحديثات كبيرة.'),
+ 'win.consumer':    ('Small', 'نظافة للنظام أكثر من الأداء. مايكروسوفت توثّق هذا الإعداد لإصدارات Enterprise وEducation، فقد لا يؤثر على Home وPro؛ والتطبيقات المثبّتة فعلاً تحذفها من صفحة «أدوات».'),
+ 'win.deliveryopt': ('Small', 'الوضع الافتراضي في ويندوز يشارك داخل شبكتك المحلية فقط، فأثره صغير لأغلب الناس. يضمن أن جهازك ما يرفع أجزاء تحديثات لأي جهاز ثاني.'),
  'win.services':    ('Small', 'الفائدة الأوضح في سرعة الإقلاع وتخفيف الذاكرة؛ أثره على الفريمات صغير غالباً.'),
- 'win.telemetry':   ('Small', 'يخفف نشاط الخلفية والإرسال. فائدته للخصوصية أكثر من الفريمات.'),
+ 'win.telemetry':   ('Small', 'للخصوصية أكثر من الفريمات. إيقاف معرّف الإعلانات ما يقلل عدد الإعلانات اللي تشوفها، بس تصير أقل تخصيصاً.'),
  'win.location':    ('Small', 'يخفف خدمة خلفية وخصوصية أكثر. ما يأثر على الفريمات.'),
  'win.endtask':     ('Quality', 'ميزة راحة: تقفل البرنامج المعلّق بنقرتين بدون فتح مدير المهام.'),
  'win.devmeta':     ('Small', 'يمنع تنزيلات خلفية عند توصيل الأجهزة. أثره على الأداء صغير.'),
@@ -55,6 +55,9 @@ EVIDENCE = {
  'win.mpo':         ('Situational', 'يحل مشكلة معروفة عند بعض الأجهزة فقط (وميض/تقطيع الشاشة). على الأجهزة السليمة لا فائدة منه.'),
  'win.searchindex': ('Situational', 'الفائدة أوضح على الهارد (HDD). على SSD الأثر صغير. تكلفته: بحث أبطأ في قائمة ابدأ.'),
 }
+# Tweaks that only exist on newer Windows. 22621 = Windows 11 22H2: the taskbar "End task" option is a Windows 11 setting; a scan of every
+# system binary on Windows 10 build 19045 finds no trace of TaskbarEndTask, so there the registry value would be written and do nothing.
+MIN_BUILD = {'win.endtask': 22621}
 TYPES = {'DWord','String','QWord','ExpandString','Binary'}
 cat = []
 for wid, (oid, name, risk, prof, tags, invert) in PICK.items():
@@ -73,5 +76,6 @@ for wid, (oid, name, risk, prof, tags, invert) in PICK.items():
     cat.append({'id': oid, 'source': 'winutil:' + wid, 'name': name, 'description': AR_DESC[oid], 'upstreamDescription': w.get('Description', ''),
                 'risk': risk, 'minProfile': prof, 'impact': EVIDENCE[oid][0], 'evidence': EVIDENCE[oid][1], 'tags': tags, 'registry': regs, 'services': svcs,
                 'note': 'script parts of the upstream tweak are not imported' if 'InvokeScript' in w else ''})
+    if oid in MIN_BUILD: cat[-1]['minBuild'] = MIN_BUILD[oid]
 json.dump(cat, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('imported', len(cat), 'tweaks,', sum(len(c['registry']) for c in cat), 'registry ops,', sum(len(c['services']) for c in cat), 'service ops')

@@ -327,13 +327,14 @@ public class AuditTests
         var f = Assert.Single(Run(b.Build(), exe)); Assert.Equal("gpu.pref", f.FixId);
         Assert.Empty(Run(b.Build(), null)); // no game running -> nothing to say
 
-        var eng = new TweakEngine(); var t = PerfLoop.Core.Audit.SystemAudit.GpuPreferenceTweak(exe);
+        var journal = Path.Combine(Path.GetTempPath(), $"pl_{Guid.NewGuid():N}.json");   // never the user's real undo journal
+        var eng = new TweakEngine(journal); var t = PerfLoop.Core.Audit.SystemAudit.GpuPreferenceTweak(exe);
         try
         {
             eng.Apply(t); Assert.True(PerfLoop.Core.Audit.SystemAudit.HasHighPerfPreference(exe)); Assert.Empty(Run(b.Build(), exe));
             eng.Revert(t.Id); Assert.False(PerfLoop.Core.Audit.SystemAudit.HasHighPerfPreference(exe));
         }
-        finally { using var k = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\DirectX\UserGpuPreferences", true); k?.DeleteValue(exe, false); }
+        finally { using var k = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\DirectX\UserGpuPreferences", true); k?.DeleteValue(exe, false); File.Delete(journal); }
     }
 
     [Fact] public void Real_hardware_collection_does_not_throw() { var f = PerfLoop.Core.Audit.SystemAudit.Collect(); Assert.NotNull(f.Ram); _ = Run(f); }

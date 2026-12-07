@@ -34,6 +34,16 @@ public static class PcDoctor
         "Discord","Spotify","Steam","steamwebhelper","EpicGamesLauncher","EpicWebHelper","OneDrive","Teams","ms-teams","Telegram","Slack","Zoom","Skype","Dropbox","WhatsApp","upc","EADesktop","Origin","GalaxyClient","Battle.net",
     };
 
+    // game launchers: while a game is open it usually runs as their child or leans on them (DRM, overlay, cloud saves), so closing one can end the game
+    private static readonly HashSet<string> Launchers = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "Steam","steamwebhelper","EpicGamesLauncher","EpicWebHelper","upc","EADesktop","Origin","GalaxyClient","Battle.net",
+    };
+
+    /// <summary>Whether we may offer to close a program. Launchers are never offered while a game is open; the running game itself, Windows and security software never.</summary>
+    public static bool IsClosable(string name, bool hasWindow, bool isGame, bool gameOpen) =>
+        !isGame && !Protected.Contains(name) && !(gameOpen && Launchers.Contains(name)) && (hasWindow || TrayApps.Contains(name));
+
     public static (double totalGb, bool ok) TotalRam() { var (_, t) = SystemMetrics.Ram(); return (t / 1024.0, t > 0); }
 
     public static DoctorFacts Collect(string? gameProcess, IReadOnlyList<ProcInfo> cpu, DoctorFacts? previousStatic = null)
@@ -68,7 +78,7 @@ public static class PcDoctor
             }
             double cp = cpu.Where(c => c.Name.Equals(name, StringComparison.OrdinalIgnoreCase)).Sum(c => c.CpuPct);
             bool isGame = gameProcess is not null && name.Equals(gameProcess, StringComparison.OrdinalIgnoreCase);
-            bool closable = !isGame && !Protected.Contains(name) && (win || TrayApps.Contains(name));
+            bool closable = IsClosable(name, win, isGame, gameProcess is not null);
             if (ram >= 250 || cp >= 5) res.Add(new AppHog(name, string.IsNullOrWhiteSpace(friendly) ? name : friendly!.Trim(), ram, cp, procs.Select(p => p.Id).ToArray(), win, closable));
             foreach (var p in procs) p.Dispose();
         }
@@ -151,7 +161,9 @@ public static class PcDoctor
         foreach (var a in apps.Where(a => a.Closable))
         {
             foreach (var pid in a.Pids)
-                try { using var p = Process.GetProcessById(pid); if (TrayApps.Contains(a.ProcessName)) p.Kill(true); else if (p.MainWindowHandle != IntPtr.Zero) p.CloseMainWindow(); } catch { }
+                // only the process itself, never its children: a game started from a launcher is the launcher's child, and a tree kill would end it too
+                // (every same-named helper process is already in a.Pids)
+                try { using var p = Process.GetProcessById(pid); if (TrayApps.Contains(a.ProcessName)) p.Kill(); else if (p.MainWindowHandle != IntPtr.Zero) p.CloseMainWindow(); } catch { }
         }
         await Task.Delay(3500);
         foreach (var a in apps.Where(a => a.Closable))

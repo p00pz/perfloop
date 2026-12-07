@@ -11,7 +11,8 @@
     4. starts the normal installer (Windows will ask for administrator rights)
   It changes nothing else on your PC.
 
-  Optional: add -Portable to get the zip (no install, extracts to Documents\PerfLoop) instead.
+  Optional: -Portable gets the zip (no install, extracts to Documents\PerfLoop) instead. A pipe into iex cannot pass it, so use:
+      & ([scriptblock]::Create((irm https://raw.githubusercontent.com/p00pz/perfloop/main/install.ps1))) -Portable
 #>
 param([switch]$Portable)
 
@@ -33,6 +34,8 @@ try {
     $asset = $rel.assets | Where-Object { $_.name -like $want } | Select-Object -First 1
     if (-not $asset) { throw "Could not find a download in release $($rel.tag_name)." }
     $sums  = $rel.assets | Where-Object { $_.name -eq 'SHA256SUMS.txt' } | Select-Object -First 1
+    # never install what cannot be verified: a release without its checksum file stops here, before anything is downloaded
+    if (-not $sums) { throw "Release $($rel.tag_name) has no SHA256SUMS.txt, so the download cannot be verified. Nothing was downloaded or installed." }
 
     $dir  = Join-Path $env:TEMP 'PerfLoop-download'
     New-Item -ItemType Directory -Force -Path $dir | Out-Null
@@ -40,14 +43,13 @@ try {
     Say ("  Downloading {0} ({1:N1} MB)..." -f $asset.name, ($asset.size / 1MB))
     Invoke-WebRequest $asset.browser_download_url -OutFile $file -UseBasicParsing
 
-    if ($sums) {
-        $line = (Invoke-RestMethod $sums.browser_download_url -Headers @{ 'User-Agent' = 'PerfLoop-installer' }) -split "`n" |
-                Where-Object { $_ -match [regex]::Escape($asset.name) } | Select-Object -First 1
-        $expected = ($line -split '\s+')[0].Trim().ToLower()
-        $actual   = (Get-FileHash $file -Algorithm SHA256).Hash.ToLower()
-        if ($expected -ne $actual) { Remove-Item $file -Force; throw 'Checksum mismatch - the download was corrupted or tampered with. Nothing was installed.' }
-        Say '  Checksum OK (SHA-256 matches the published value).' 'Green'
-    }
+    $line = (Invoke-RestMethod $sums.browser_download_url -Headers @{ 'User-Agent' = 'PerfLoop-installer' }) -split "`n" |
+            Where-Object { $_ -match [regex]::Escape($asset.name) } | Select-Object -First 1
+    if (-not $line) { Remove-Item $file -Force; throw "SHA256SUMS.txt has no entry for $($asset.name). Nothing was installed." }
+    $expected = ($line -split '\s+')[0].Trim().ToLower()
+    $actual   = (Get-FileHash $file -Algorithm SHA256).Hash.ToLower()
+    if ($expected -ne $actual) { Remove-Item $file -Force; throw 'Checksum mismatch - the download was corrupted or tampered with. Nothing was installed.' }
+    Say '  Checksum OK (SHA-256 matches the published value).' 'Green'
 
     if ($Portable) {
         $target = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'PerfLoop'

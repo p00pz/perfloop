@@ -38,6 +38,8 @@ public sealed class Tweak
     public string Evidence { get; init; } = "";
     /// <summary>Hidden on laptops (battery/thermals).</summary>
     public bool LaptopUnsafe { get; init; }
+    /// <summary>Windows build the setting first exists in (0 = any). Below it the tweak is not offered, because writing it would change nothing.</summary>
+    public int MinWindowsBuild { get; init; }
 }
 
 /// <summary>What one applied tweak changed, so it can be undone exactly.</summary>

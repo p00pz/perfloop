@@ -39,7 +39,7 @@ public static class DiagnosticEngine
             f.Add(new("disk.busy", Severity.Warning, Loc.F("القرص مشغول جداً ({0:F0}%)", d), Loc.T("غالباً تحديثات أو برنامج بالخلفية يقرأ ويكتب بدون توقف. هذا يسبب تجمّد وبطء في التحميل."), new[] { "win.deliveryopt", "win.activity" }));
 
         if (s.PowerScheme is not null && s.PowerScheme.Equals(TweakCatalog.Balanced, StringComparison.OrdinalIgnoreCase))
-            f.Add(new("power.balanced", Severity.Info, Loc.T("خطة الطاقة «متوازنة»"), Loc.T("على الكمبيوتر المكتبي، خطة «أداء عالٍ» تخلي المعالج يستجيب أسرع. الفرق صغير غالباً — جرّب وقِس."), new[] { "own.highperf" }));
+            f.Add(new("power.balanced", Severity.Info, Loc.T("خطة الطاقة «متوازنة»"), Loc.T("على الكمبيوتر المكتبي، خطة «أداء عالٍ» تخلي المعالج يستجيب أسرع. الفرق صغير غالباً — جرّب وقِس."), Array.Empty<string>()));
 
         // bottleneck classification: only meaningful while a game is actually running under load (an idle desktop is never "limited")
         if (s.ActiveGame is not null && (s.GpuLoadPct ?? 0) >= 95)

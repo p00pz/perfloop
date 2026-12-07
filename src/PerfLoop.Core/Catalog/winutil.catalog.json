@@ -132,12 +132,12 @@
   "id": "win.consumer",
   "source": "winutil:WPFTweaksConsumerFeatures",
   "name": "منع التطبيقات الإعلانية المقترحة",
-  "description": "ويندوز ما ينزّل لحاله تطبيقات وألعاب إعلانية مقترحة.",
+  "description": "يطلب من ويندوز ألا ينزّل لحاله تطبيقات وألعاب إعلانية مقترحة.",
   "upstreamDescription": "Stops promoted app installs and reduces app suggestions from Microsoft Store content.",
   "risk": "low",
   "minProfile": "safe",
   "impact": "Small",
-  "evidence": "نظافة للنظام أكثر من الأداء.",
+  "evidence": "نظافة للنظام أكثر من الأداء. مايكروسوفت توثّق هذا الإعداد لإصدارات Enterprise وEducation، فقد لا يؤثر على Home وPro؛ والتطبيقات المثبّتة فعلاً تحذفها من صفحة «أدوات».",
   "tags": [
    "background",
    "privacy"
@@ -156,13 +156,13 @@
  {
   "id": "win.deliveryopt",
   "source": "winutil:WPFTweaksDeliveryOptimization",
-  "name": "منع ويندوز من رفع التحديثات بإنترنتك لغيرك",
-  "description": "ويندوز ما يستخدم إنترنتك لرفع التحديثات لأجهزة ثانية — نطاق أكثر لك وقت اللعب أونلاين.",
+  "name": "منع مشاركة التحديثات مع أجهزة ثانية",
+  "description": "ويندوز يقدر يشارك أجزاء التحديثات مع أجهزة ثانية (افتراضياً داخل شبكتك فقط). هنا يحمّلها من مايكروسوفت فقط ولا يرفع شيئاً لغيرك.",
   "upstreamDescription": "Stops Windows from using your bandwidth to upload updates to other PCs on the internet or local network.",
   "risk": "low",
   "minProfile": "safe",
   "impact": "Small",
-  "evidence": "يوفّر نطاق الإنترنت. يفيد اللعب أونلاين على اتصال محدود أو أثناء تحديثات كبيرة.",
+  "evidence": "الوضع الافتراضي في ويندوز يشارك داخل شبكتك المحلية فقط، فأثره صغير لأغلب الناس. يضمن أن جهازك ما يرفع أجزاء تحديثات لأي جهاز ثاني.",
   "tags": [
    "network",
    "background"
@@ -217,13 +217,13 @@
  {
   "id": "win.telemetry",
   "source": "winutil:WPFTweaksTelemetry",
-  "name": "إيقاف إرسال بيانات جهازك لمايكروسوفت",
-  "description": "ويندوز يوقف إرسال معلومات استخدام جهازك لمايكروسوفت وخدماتها الخلفية.",
+  "name": "تقليل جمع بيانات الاستخدام والإعلانات المخصصة",
+  "description": "يطفئ معرّف الإعلانات والتجارب المخصصة وتجميع نصوص الكتابة، ويوقف خدمات التتبع وتقارير الأعطال. بيانات التشخيص الإلزامية تبقى: مايكروسوفت ما تتيح إيقافها كاملاً في Home وPro.",
   "upstreamDescription": "Disables Microsoft Telemetry.",
   "risk": "medium",
   "minProfile": "extreme",
   "impact": "Small",
-  "evidence": "يخفف نشاط الخلفية والإرسال. فائدته للخصوصية أكثر من الفريمات.",
+  "evidence": "للخصوصية أكثر من الفريمات. إيقاف معرّف الإعلانات ما يقلل عدد الإعلانات اللي تشوفها، بس تصير أقل تخصيصاً.",
   "tags": [
    "background",
    "privacy"
@@ -384,7 +384,8 @@
    }
   ],
   "services": [],
-  "note": ""
+  "note": "",
+  "minBuild": 22621
  },
  {
   "id": "win.devmeta",

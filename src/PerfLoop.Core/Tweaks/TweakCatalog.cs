@@ -18,12 +18,20 @@ public static class TweakCatalog
         public List<RegDto> registry { get; set; } = new(); public List<SvcDto> services { get; set; } = new();
         public string note { get; set; } = "";
         public string impact { get; set; } = "Small"; public string evidence { get; set; } = ""; public bool laptopUnsafe { get; set; }
+        public int minBuild { get; set; }
     }
     private sealed record RegDto(string path, string name, string type, string value);
     private sealed record SvcDto(string name, string startup);
 
     /// <summary>Tweaks imported from WinUtil (tools/import_winutil.py) + PerfLoop's own evidence-based ones.</summary>
-    public static IReadOnlyList<Tweak> Load()
+    public static IReadOnlyList<Tweak> Load(int? windowsBuild = null)
+    {
+        var build = windowsBuild ?? Environment.OSVersion.Version.Build;
+        return LoadAll().Where(t => !(t.LaptopUnsafe && SystemFacts.IsLaptop) && build >= t.MinWindowsBuild).ToList();
+    }
+
+    /// <summary>Every tweak we know, including ones hidden on this PC. Used to name an old journal entry whose tweak is no longer offered here.</summary>
+    public static IReadOnlyList<Tweak> LoadAll()
     {
         var list = new List<Tweak>();
         using var s = Assembly.GetExecutingAssembly().GetManifestResourceStream("winutil.catalog.json")!;
@@ -32,13 +40,13 @@ public static class TweakCatalog
             {
                 Id = d.id, Source = d.source, Name = Loc.T(d.name), Description = Loc.T(d.description),
                 Risk = Enum.Parse<Risk>(d.risk, true), MinProfile = Enum.Parse<Profile>(d.minProfile, true),
-                Tags = d.tags, Note = Loc.T(d.note), Impact = Enum.Parse<Impact>(d.impact, true), Evidence = Loc.T(d.evidence), LaptopUnsafe = d.laptopUnsafe,
+                Tags = d.tags, Note = Loc.T(d.note), Impact = Enum.Parse<Impact>(d.impact, true), Evidence = Loc.T(d.evidence), LaptopUnsafe = d.laptopUnsafe, MinWindowsBuild = d.minBuild,
                 Registry = d.registry.Select(r => new RegistryOp(r.path, r.name, r.type, r.value)).ToList(),
                 Services = d.services.Select(x => new ServiceOp(x.name, x.startup)).ToList(),
             });
         list.AddRange(Own());
         foreach (var t in list) t.How = TweakHow.For(t.Id);
-        return list.Where(t => !(t.LaptopUnsafe && SystemFacts.IsLaptop)).ToList();
+        return list;
     }
 
     private static IEnumerable<Tweak> Own()

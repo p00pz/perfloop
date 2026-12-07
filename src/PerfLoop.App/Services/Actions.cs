@@ -46,7 +46,7 @@ public static class Actions
 
     /// <summary>Friendly name for a journal id (catalog tweaks, or the per-game GPU preference we create on the fly).</summary>
     public static string NameOf(string id) =>
-        Svc.Catalog.FirstOrDefault(t => t.Id == id)?.Name
+        (Svc.Catalog.FirstOrDefault(t => t.Id == id) ?? TweakCatalog.LoadAll().FirstOrDefault(t => t.Id == id))?.Name
         ?? (id.StartsWith("gpupref:") ? Loc.T("كرت الشاشة القوي للعبة: ") + System.IO.Path.GetFileName(id[8..]) : id);
 
     /// <summary>Heavy programs we are allowed to ask to close (never Windows, drivers, security or the running game).</summary>
